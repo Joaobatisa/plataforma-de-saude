@@ -1,9 +1,10 @@
 # Plataforma de Gestão de Saúde — Clínica Vida+
+
 ## Documentação Técnica
 
-Sistema integrado de gestão clínica, controle de acesso e atendimento ambulatorial desenvolvido para solucionar os gargalos operacionais da **Clínica Vida+** (modelo de atendimento particular e convênios), atendendo às demandas da diretoria administrativa (Sra. Helena), corpo clínico, recepção e pacientes.
+Sistema integrado de gestão clínica, controle de acesso e atendimento ambulatorial desenvolvido para solucionar os gargalos operacionais da Clínica Vida+ (modelo de atendimento particular e convênios), atendendo às demandas da diretoria administrativa (Sra. Helena), corpo clínico, recepção e pacientes.
 
-Integra o banco relacional **MySQL / XAMPP** (`clinica_vida_plus`) ao backend modular em **Python**, com foco em segurança, controle de acesso por perfil e chave, movimentação financeira, geolocalização, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
+Integra o banco relacional MySQL / XAMPP (`clinica_vida_plus`) ao backend modular em Python, com foco em segurança, controle de acesso por perfil e chave, movimentação financeira, geolocalização, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
 
 ---
 
@@ -11,9 +12,9 @@ Integra o banco relacional **MySQL / XAMPP** (`clinica_vida_plus`) ao backend mo
 
 Com o rápido crescimento da cidade de São Lucas, a Clínica Vida+ — especializada em consultas médicas e exames laboratoriais — enfrentava dificuldades críticas em suas rotinas diárias:
 
-- Agendamentos realizados de forma manual, sem visibilidade clara da grade de dias, horários e salas de atendimento dos médicos especialistas;
-- Dificuldade dos médicos no acompanhamento ágil e centralizado do histórico clínico e status de adimplência dos pacientes;
-- Inconsistências nas cobranças de consultas, aplicação de descontos por convênios/planos de saúde, controle de exames complementares realizados na clínica e consolidação de relatórios gerenciais.
+* Agendamentos realizados de forma manual, sem visibilidade clara da grade de dias, horários e salas de atendimento dos médicos especialistas;
+* Dificuldade dos médicos no acompanhamento ágil e centralizado do histórico clínico e status de adimplência dos pacientes;
+* Inconsistências nas cobranças de consultas, aplicação de descontos por convênios/planos de saúde, controle de exames complementares realizados na clínica e consolidação de relatórios gerenciais.
 
 ---
 
@@ -21,21 +22,21 @@ Com o rápido crescimento da cidade de São Lucas, a Clínica Vida+ — especial
 
 ### Requisitos Funcionais (RF)
 
-- **RF01 — Gestão de Cadastros Base:** Cadastro, consulta, atualização e inativação de Pacientes (armazenando `data_nascimento` para cálculo dinâmico de idade e perfil demográfico, além de `latitude` e `longitude`), Médicos (com CRM, especialidade, sala de atendimento e grade de dias/horários disponíveis), Convênios/Planos de Saúde e Exames laboratoriais/clínicos.
-- **RF02 — Agendamento Inteligente e Disponibilidade Médica:** Consulta de disponibilidade por especialidade, dia e horário do médico, com indicação da sala de atendimento ao paciente e gestão de status (`Agendado`, `Confirmado`, `Realizado`, `Cancelado`).
-- **RF03 — Controle de Acesso Automático (Lógica Booleana):** Validação automatizada de elegibilidade antes da liberação do atendimento na recepção, avaliando as variáveis lógicas **A** (agendamento marcado), **B** (documentos RG/CPF válidos), **C** (médico disponível no dia/horário) e **D** (pagamentos anteriores em dia):
-  - **Consulta Normal:** liberada se `(A and B and C) or (B and C and D)` — forma otimizada: `B and C and (A or D)`.
-  - **Atendimento de Emergência:** liberado se `C and (B or D)`.
-- **RF04 — Registro de Atendimento, Convênios e Faturamento:** Registro clínico de evolução, aplicação automática das regras do convênio ou plano de saúde (ex.: valor/desconto da consulta de R$ 600,00 para R$ 530,00 para pacientes conveniados, conforme tabela do convênio), acréscimo de valores de exames complementares realizados na clínica e separação em relação ao status de pagamento em dia (adimplência) do paciente.
-- **RF05 — Comunicação e Notificações:** Envio de confirmações de agendamento, lembretes de horário/sala e orientações de preparo de exames via E-mail (backend Python) e WhatsApp (link direto integrado).
-- **RF06 — Relatórios Administrativos e Estatísticas:** Geração de indicadores gerenciais (total de pacientes, idade média, identificação do paciente mais novo e mais velho, busca nominal e faturamento mensal por especialidade/convênio).
-- **RF07 — Autenticação e Controle de Acesso por Perfil:** Sistema de login com níveis de permissão distintos (`ADMIN`, `MEDICO`, `SECRETARIA` / Recepção e Paciente) e validação por chave de autorização.
+* **RF01 — Gestão de Cadastros Base:** Cadastro, consulta, atualização e inativação de Pacientes (armazenando `data_nascimento` para cálculo dinâmico de idade e perfil demográfico, além de latitude e longitude), Médicos (com CRM, especialidade, sala de atendimento e grade de dias/horários disponíveis), Convênios/Planos de Saúde e Exames laboratoriais/clínicos.
+* **RF02 — Agendamento Inteligente e Disponibilidade Médica:** Consulta de disponibilidade por especialidade, dia e horário do médico, com indicação da sala de atendimento ao paciente e gestão de status (Agendado, Confirmado, Realizado, Cancelado).
+* **RF03 — Controle de Acesso Automático (Lógica Booleana):** Validação automatizada de elegibilidade antes da liberação do atendimento na recepção, avaliando as variáveis lógicas **A** (agendamento marcado), **B** (documentos RG/CPF válidos), **C** (médico disponível no dia/horário) e **D** (pagamentos anteriores em dia):
+  * **Consulta Normal:** liberada se `(A and B and C) or (B and C and D)` — forma otimizada: `B and C and (A or D)`.
+  * **Atendimento de Emergência:** liberado se `C and (B or D)`.
+* **RF04 — Registro de Atendimento, Convênios e Faturamento:** Registro clínico de evolução, aplicação automática das regras do convênio ou plano de saúde (ex.: valor/desconto da consulta de R$ 600,00 para R$ 530,00 para pacientes conveniados, conforme tabela do convênio), acréscimo de valores de exames complementares realizados na clínica e separação em relação ao status de pagamento em dia (adimplência) do paciente.
+* **RF05 — Comunicação e Notificações:** Envio de confirmações de agendamento, lembretes de horário/sala e orientações de preparo de exames via E-mail (backend Python) e WhatsApp (link direto integrado).
+* **RF06 — Relatórios Administrativos e Estatísticas:** Geração de indicadores gerenciais (total de pacientes, idade média, identificação do paciente mais novo e mais velho, busca nominal e faturamento mensal por especialidade/convênio).
+* **RF07 — Autenticação e Controle de Acesso por Perfil:** Sistema de login com níveis de permissão distintos (`ADMIN`, `MEDICO`, `SECRETARIA` / Recepção e Paciente) e validação por chave de autorização.
 
 ### Requisitos Não Funcionais (RNF)
 
-- **RNF01 — Segurança e Privacidade (LGPD):** Tráfego de dados criptografado em trânsito via protocolo HTTPS (TLS/SSL) e armazenamento seguro de senhas em repouso utilizando algoritmos de Hash (`PBKDF2_SHA256` com `salt` aleatório e `hmac.compare_digest`, sem texto puro no banco de dados).
-- **RNF02 — Disponibilidade, Integridade e Resiliência:** Persistência relacional com integridade referencial rigorosa (`PK`/`FK`), tratamento de transações ACID contra falhas de energia e rotinas de sincronização/backup em nuvem para recuperação contra desastres.
-- **RNF03 — Usabilidade e Multiplataforma:** Interface intuitiva para operação rápida no posto de atendimento (Desktop/Web), acesso responsivo para pacientes (Mobile/Web), aplicativo e módulo protótipo CLI em Python para rotinas de triagem e estatísticas.
+* **RNF01 — Segurança e Privacidade (LGPD):** Tráfego de dados criptografado em trânsito via protocolo HTTPS (TLS/SSL) e armazenamento seguro de senhas em repouso utilizando algoritmos de Hash (`PBKDF2_SHA256` com salt aleatório e `hmac.compare_digest`, sem texto puro no banco de dados).
+* **RNF02 — Disponibilidade, Integridade e Resiliência:** Persistência relacional com integridade referencial rigorosa (PK/FK), tratamento de transações ACID contra falhas de energia e rotinas de sincronização/backup em nuvem para recuperação contra desastres.
+* **RNF03 — Usabilidade e Multiplataforma:** Interface intuitiva para operação rápida no posto de atendimento (Desktop/Web), acesso responsivo para pacientes (Mobile/Web), aplicativo e módulo protótipo CLI em Python para rotinas de triagem e estatísticas.
 
 ---
 
@@ -43,24 +44,24 @@ Com o rápido crescimento da cidade de São Lucas, a Clínica Vida+ — especial
 
 ### Módulos da Aplicação Python
 
-- **`config/database.py`**: gerencia a conexão com o MySQL (`clinica_vida_plus`), definindo parâmetros de conexão e `connection_timeout` para evitar bloqueios em caso de indisponibilidade do servidor.
-- **`services/seguranca_service.py`**: gera e valida hashes de senha (`PBKDF2_SHA256` com `salt` aleatório e `hmac.compare_digest`), confere chaves de permissão ativas por perfil e grava auditoria em `log_acesso_restrito`.
-- **`services/paciente_service.py`**: carrega e cadastra pacientes (com `latitude`, `longitude` e `id_convenio`), mantendo lista de dicionários em memória para calcular total, idade média, paciente mais novo e mais velho (Passo 2).
-- **`services/clinica_service.py`**: implementa a avaliação booleana do Passo 3 (Consulta Normal e Emergência), busca de médicos/especialidades com `LIMIT` e `MAX_EXECUTION_TIME`, formatação de data/hora (`DD/MM/YYYY` e `HH:MM`) e aviso de consulta próxima (até 60 minutos).
-- **`services/prontuario_service.py`**: exige o perfil `MEDICO` e a chave `CHAVE_PRONTUARIO_MEDICO` para consultar `vw_prontuario_clinico_medico`.
-- **`services/financeiro_service.py`**: exige o perfil `SECRETARIA` e a chave `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` para consultar `vw_relatorio_entrada_saida_pagamento` (`DINHEIRO`, `CARTAO` e `PIX`).
-- **`services/backup_service.py`**: exige a chave `CHAVE_BACKUP_NUVEM_CATASTROFE` para registrar snapshots em `registro_backup_nuvem` e ocorrências críticas em `evento_contingencia_catastrofe`.
-- **`main.py`**: menu interativo em linha de comando (CLI) para executar os fluxos do sistema e alternar perfis de teste (`MEDICO`, `SECRETARIA`, `ADMIN`).
+* `config/database.py`: gerencia a conexão com o MySQL (`clinica_vida_plus`), definindo parâmetros de conexão e `connection_timeout` para evitar bloqueios em caso de indisponibilidade do servidor.
+* `services/seguranca_service.py`: gera e valida hashes de senha (`PBKDF2_SHA256` com salt aleatório e `hmac.compare_digest`), confere chaves de permissão ativas por perfil e grava auditoria em `log_acesso_restrito`.
+* `services/paciente_service.py`: carrega e cadastra pacientes (com latitude, longitude e `id_convenio`), mantendo lista de dicionários em memória para calcular total, idade média, paciente mais novo e mais velho (Passo 2).
+* `services/clinica_service.py`: implementa a avaliação booleana do Passo 3 (Consulta Normal e Emergência), busca de médicos/especialidades com `LIMIT` e `MAX_EXECUTION_TIME`, formatação de data/hora (`DD/MM/YYYY` e `HH:MM`) e aviso de consulta próxima (até 60 minutos).
+* `services/prontuario_service.py`: exige o perfil `MEDICO` e a chave `CHAVE_PRONTUARIO_MEDICO` para consultar `vw_prontuario_clinico_medico`.
+* `services/financeiro_service.py`: exige o perfil `SECRETARIA` e a chave `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` para consultar `vw_relatorio_entrada_saida_pagamento` (`DINHEIRO`, `CARTAO` e `PIX`).
+* `services/backup_service.py`: exige a chave `CHAVE_BACKUP_NUVEM_CATASTROFE` para registrar snapshots em `registro_backup_nuvem` e ocorrências críticas em `evento_contingencia_catastrofe`.
+* `main.py`: menu interativo em linha de comando (CLI) para executar os fluxos do sistema e alternar perfis de teste (`MEDICO`, `SECRETARIA`, `ADMIN`).
 
 ### Stack e Ferramentas
 
-- **Linguagem Backend e API:** Python (API RESTful sobre HTTPS e módulo CLI em Python).
-- **Plataformas:** Aplicação Desktop/Web, aplicativo da Clínica Vida+ e acesso Mobile/Web para pacientes.
-- **Frontend / Interface:** HTML5, CSS3, JavaScript e Templates.
-- **Padrão de Projeto:** Arquitetura em Camadas / MVC.
-- **Banco de Dados e Nuvem:** MySQL / XAMPP em desenvolvimento, sincronização/backup em nuvem e contingência contra falhas.
-- **Comunicação Externa:** E-mail (`smtplib` nativo Python) e link direto WhatsApp (`wa.me`).
-- **Ambiente e Gestão:** Visual Studio Code, Trello (Kanban/Scrum) e Git / GitHub.
+* **Linguagem Backend e API:** Python (API RESTful sobre HTTPS e módulo CLI em Python).
+* **Plataformas:** Aplicação Desktop/Web, aplicativo da Clínica Vida+ e acesso Mobile/Web para pacientes.
+* **Frontend / Interface:** HTML5, CSS3, JavaScript e Templates.
+* **Padrão de Projeto:** Arquitetura em Camadas / MVC.
+* **Banco de Dados e Nuvem:** MySQL / XAMPP em desenvolvimento, sincronização/backup em nuvem e contingência contra falhas.
+* **Comunicação Externa:** E-mail (`smtplib` nativo Python) e link direto WhatsApp (`wa.me`).
+* **Ambiente e Gestão:** Visual Studio Code, Trello (Kanban/Scrum) e Git / GitHub.
 
 ---
 
@@ -81,16 +82,16 @@ Com o rápido crescimento da cidade de São Lucas, a Clínica Vida+ — especial
 | `medico` | Corpo clínico | `id_usuario`, `nome`, `especialidade`, `crm`, `ativo` |
 | `agenda_medico` | Disponibilidade de horários | `id_medico`, `data_agenda`, `hora_inicio`, `hora_fim`, `disponivel` |
 | `agendamento` | Marcação de consultas | `data_consulta`, `hora_consulta`, `data_hora_agendamento` (gerada), `status_agendamento`, `valor_previsto` |
-| `atendimento` | Registro clínico e evolução | Vinculado a `agendamento`, `paciente` e `medico` (`queixa_principal`, `evolucao_clinica`, `prescricao`, `cid_10`) |
+| `atendimento` | Registro clínico e evolução | Vinculado a agendamento, paciente e medico (`queixa_principal`, `evolucao_clinica`, `prescricao`, `cid_10`) |
 | `exame` | Exames solicitados/realizados | `codigo_referencia`, `nome_exame`, `preco`, `data_solicitacao`, `status_exame` |
 | `movimentacao_financeira` | Entradas e saídas financeiras | `tipo_movimentacao` (`ENTRADA` / `SAIDA`), `valor`, `data_movimentacao`, `hora_movimentacao`, `numero_comprovante` |
 | `registro_backup_nuvem` | Controle de backups em nuvem | `tipo_gatilho`, `provedor_nuvem`, `bucket_ou_cofre`, `caminho_arquivo_remoto`, `hash_sha256`, `ponto_recuperacao_rpo_min` |
 | `evento_contingencia_catastrofe` | Registro de falhas críticas e recuperação | `tipo_catastrofe`, `severidade`, `data_hora_ocorrencia`, `data_hora_recuperacao`, `modo_operacao_emergencia`, `acoes_executadas` |
 
-### Views (`VIEW`s)
+### Views (VIEWs)
 
-- **`vw_prontuario_clinico_medico`**: consolida dados de `atendimento`, `paciente` e `medico` com data/hora formatada (`%d/%m/%Y %H:%i`), `cid_10`, `queixa_principal`, `evolucao_clinica` e `prescricao`.
-- **`vw_relatorio_entrada_saida_pagamento`**: agrupa `movimentacao_financeira` e `forma_pagamento` para `DINHEIRO`, `CARTAO` e `PIX`, calculando `total_entradas`, `total_saidas`, `saldo_liquido` e `qtd_lancamentos` por data e forma de pagamento.
+* `vw_prontuario_clinico_medico`: consolida dados de atendimento, paciente e medico com data/hora formatada (`%d/%m/%Y %H:%i`), `cid_10`, `queixa_principal`, `evolucao_clinica` e `prescricao`.
+* `vw_relatorio_entrada_saida_pagamento`: agrupa `movimentacao_financeira` e `forma_pagamento` para `DINHEIRO`, `CARTAO` e `PIX`, calculando `total_entradas`, `total_saidas`, `saldo_liquido` e `qtd_lancamentos` por data e forma de pagamento.
 
 ---
 
@@ -107,14 +108,16 @@ Toda tentativa de acesso a esses recursos passa pela validação de usuário ati
 ### Regras Lógicas do Controle de Acesso (Passo 3)
 
 Variáveis booleanas avaliadas na recepção:
-- **A**: paciente tem agendamento marcado
-- **B**: paciente está com documentos em dia (RG/CPF válidos)
-- **C**: há médico disponível no horário
-- **D**: paciente está em dia com pagamentos anteriores
+
+* **A:** paciente tem agendamento marcado
+* **B:** paciente está com documentos em dia (RG/CPF válidos)
+* **C:** há médico disponível no horário
+* **D:** paciente está em dia com pagamentos anteriores
 
 Regras de liberação:
-- **Consulta Normal**: `(A and B and C) or (B and C and D)`
-- **Emergência**: `C and (B or D)`
+
+* **Consulta Normal:** `(A and B and C) or (B and C and D)`
+* **Emergência:** `C and (B or D)`
 
 ---
 
@@ -122,27 +125,27 @@ Regras de liberação:
 
 O registro clínico e financeiro separa a regra do convênio da situação de adimplência do paciente:
 
-- **Registro clínico e evolução:** vincula o atendimento ao paciente, ao médico e ao agendamento, registrando queixa principal, evolução clínica, prescrição e `cid_10`.
-- **Regras de convênio/plano de saúde:** aplica automaticamente o valor ou regra definida pelo convênio vinculado ao paciente (ex.: ajuste da consulta de R$ 600,00 para R$ 530,00 conforme tabela do convênio), sem condicionar o benefício do convênio ao histórico de pagamento anterior.
-- **Acréscimo de exames:** soma ao valor do atendimento os exames complementares solicitados ou realizados na clínica (`exame`).
-- **Pagamento em dia (adimplência):** trata o status de pagamento em dia de forma independente para controle financeiro e critério de elegibilidade (`D` no Passo 3), sem misturá-lo à regra do convênio.
+* **Registro clínico e evolução:** vincula o atendimento ao paciente, ao médico e ao agendamento, registrando queixa principal, evolução clínica, prescrição e `cid_10`.
+* **Regras de convênio/plano de saúde:** aplica automaticamente o valor ou regra definida pelo convênio vinculado ao paciente (ex.: ajuste da consulta de R$ 600,00 para R$ 530,00 conforme tabela do convênio), sem condicionar o benefício do convênio ao histórico de pagamento anterior.
+* **Acréscimo de exames:** soma ao valor do atendimento os exames complementares solicitados ou realizados na clínica (`exame`).
+* **Pagamento em dia (adimplência):** trata o status de pagamento em dia de forma independente para controle financeiro e critério de elegibilidade (`D` no Passo 3), sem misturá-lo à regra do convênio.
 
 ---
 
-## 7. Tratamento de Data, Hora e Filtros (`WHERE` + `TIME` / `DATETIME`)
+## 7. Tratamento de Data, Hora e Filtros (WHERE + TIME / DATETIME)
 
 Para evitar erros de nomenclatura e consultas lentas ou sem filtro temporal:
 
-- **Termo correto:** usa-se a cláusula `WHERE` para filtrar registros em consultas SQL, combinada com tipos e funções de data/hora (`DATE`, `TIME`, `DATETIME`, `DATE_FORMAT` e `TIMESTAMPDIFF`) — e não `wehere time` na criação das tabelas.
-- **Definição na estrutura (`CREATE TABLE`):** datas e horários ficam em colunas nativas (`DATE`, `TIME`, `DATETIME`) permitindo formatação (`%d/%m/%Y` e `%H:%i`), ordenação e cálculo de intervalos.
-- **Filtro e aviso de consulta próxima (`SELECT ... WHERE`):** o `WHERE` filtra registros relevantes (como agendamentos ativos), enquanto funções de tempo calculam os minutos restantes até o horário marcado para sinalizar consultas próximas (ex.: até 60 minutos).
+* **Termo correto:** usa-se a cláusula `WHERE` para filtrar registros em consultas SQL, combinada com tipos e funções de data/hora (`DATE`, `TIME`, `DATETIME`, `DATE_FORMAT` e `TIMESTAMPDIFF`) — e não `wehere time` na criação das tabelas.
+* **Definição na estrutura (`CREATE TABLE`):** datas e horários ficam em colunas nativas (`DATE`, `TIME`, `DATETIME`) permitindo formatação (`%d/%m/%Y` e `%H:%i`), ordenação e cálculo de intervalos.
+* **Filtro e aviso de consulta próxima (`SELECT ... WHERE`):** o `WHERE` filtra registros relevantes (como agendamentos ativos), enquanto funções de tempo calculam os minutos restantes até o horário marcado para sinalizar consultas próximas (ex.: até 60 minutos).
 
 ---
 
 ## 8. Geolocalização e Resposta do Sistema
 
-- **Dados armazenados:** `latitude` e `longitude` no cadastro do paciente (`paciente` e `services/paciente_service.py`).
-- **Resposta esperada da aplicação:** caso o sistema calcule distância, proximidade ou raio de atendimento, o retorno deve informar as coordenadas/distância calculada ou o status de elegibilidade/disponibilidade regional de forma clara ao usuário ou fluxo chamado.
+* **Dados armazenados:** latitude e longitude no cadastro do paciente (`paciente` e `services/paciente_service.py`).
+* **Resposta esperada da aplicação:** caso o sistema calcule distância, proximidade ou raio de atendimento, o retorno deve informar as coordenadas/distância calculada ou o status de elegibilidade/disponibilidade regional de forma clara ao usuário ou fluxo chamado.
 
 ---
 
