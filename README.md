@@ -4,7 +4,7 @@
 
 Sistema integrado de gestão clínica, controle de acesso e atendimento ambulatorial desenvolvido para solucionar os gargalos operacionais da **Clínica Vida+** (modelo de atendimento particular e convênios), atendendo às demandas da diretoria administrativa (**Sra. Helena**), corpo clínico, recepção e pacientes.
 
-Integra o banco relacional **MySQL / XAMPP** (`clinica_vida_plus`) ao backend modular em **Python**, com foco em segurança sobre **HTTPS**, controle de acesso por perfil e chave, confirmação dupla de senha (`2F` de senha), movimentação financeira, geolocalização, localização por CEP com complemento (rua e bairro), escalabilidade para alto volume de pacientes sem lentidão, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
+Integra o banco relacional **MySQL / XAMPP** (`clinica_vida_plus`) ao backend modular em **Python**, com foco em segurança sobre **HTTPS**, controle de acesso por perfil e chave, confirmação dupla de senha (`2F` de senha), criptografia e hash seguro de senhas contra vazamento de dados, movimentação financeira, geolocalização, localização por CEP com complemento (rua e bairro), escalabilidade para alto volume de pacientes sem lentidão, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
 
 ---
 
@@ -22,21 +22,21 @@ Com o rápido crescimento da cidade de São Lucas, a **Clínica Vida+** — espe
 
 ### Requisitos Funcionais (RF)
 
-- **RF01 — Gestão de Cadastros Base:** Cadastro, consulta, atualização e inativação de Pacientes (armazenando `data_nascimento` e/ou idade para cálculo estatístico e perfil demográfico — atendendo no fluxo básico/CLI aos campos de nome, idade/data de nascimento e telefone e expandindo no sistema completo com **CEP**, **complemento** com identificação de **rua** e **bairro**, além de **latitude**, **longitude** e `id_convenio`, persistidos no banco `clinica_vida_plus` e expostos via API e Templates), Médicos (com CRM, especialidade, identificação em uma das **05 salas de atendimento** da clínica e grade de dias/horários disponíveis), Especialidades (incluindo inicialmente **Cardiologia**, **Ortopedia**, **Dermatologia**, **Oftalmologia** e **Nutrição**, vinculadas às **05 salas de atendimento**, com **campo para inclusão de novas especialidades** quando a clínica inserir no quadro de médicos), Convênios/Planos de Saúde e Exames laboratoriais/clínicos.
+- **RF01 — Gestão de Cadastros Base:** Cadastro, consulta, atualização e inativação de Pacientes (armazenando `data_nascimento` para cálculo dinâmico de idade e perfil demográfico — atendendo no fluxo básico/CLI aos campos de nome, idade/data de nascimento e telefone e expandindo no sistema completo com **CEP**, **complemento** com identificação de **rua** e **bairro**, além de **latitude**, **longitude** e `id_convenio`), Médicos (com CRM, especialidade, identificação em uma das **05 salas de atendimento** da clínica e grade de dias/horários disponíveis), Especialidades (incluindo inicialmente **Cardiologia**, **Ortopedia**, **Dermatologia**, **Oftalmologia** e **Nutrição**, vinculadas às **05 salas de atendimento**, com **campo para inclusão de novas especialidades** quando a clínica inserir no quadro de médicos), Convênios/Planos de Saúde e Exames laboratoriais/clínicos.
 - **RF02 — Agendamento Inteligente e Disponibilidade Médica:** Consulta de disponibilidade por especialidade, dia e horário do médico, com indicação da sala de atendimento (entre as **05 salas de atendimento** da clínica) ao paciente e gestão de status (`Agendado`, `Confirmado`, `Realizado`, `Cancelado`).
-- **RF03 — Controle de Acesso Automático (Lógica Booleana):** Validação automatizada de elegibilidade antes da liberação do atendimento na recepção, persistindo e avaliando as condições lógicas `A` (agendamento marcado), `B` (documentos RG/CPF válidos), `C` (médico disponível no horário) e `D` (pagamentos anteriores em dia) no banco `clinica_vida_plus` e no backend Python para API e interface web:
+- **RF03 — Controle de Acesso Automático (Lógica Booleana):** Validação automatizada de elegibilidade antes da liberação do atendimento na recepção, avaliando as variáveis lógicas `A` (agendamento marcado), `B` (documentos RG/CPF válidos), `C` (médico disponível no dia/horário) e `D` (pagamentos anteriores em dia):
   - **Consulta Normal:** liberada se `(A and B and C) or (B and C and D)` — forma otimizada/fatorada: `B and C and (A or D)`.
   - **Atendimento de Emergência:** liberado se `C and (B or D)`.
 - **RF04 — Registro de Atendimento, Convênios e Faturamento:** Registro clínico de evolução, aplicação automática das regras do convênio ou plano de saúde (ex.: valor/desconto da consulta de R$ 600,00 para R$ 530,00 para pacientes conveniados, conforme tabela do convênio), acréscimo de valores de exames complementares realizados na clínica e separação em relação ao status de pagamento em dia (adimplência) do paciente.
 - **RF05 — Comunicação e Notificações:** Envio de confirmações de agendamento, lembretes de horário/sala e orientações de preparo de exames via E-mail (backend Python) e WhatsApp (link direto integrado).
-- **RF06 — Relatórios Administrativos e Estatísticas:** Geração de indicadores gerenciais e listagem organizada de todos os pacientes cadastrados a partir do banco `clinica_vida_plus` e do backend Python, incluindo número total de pacientes, idade média, identificação do paciente mais novo e mais velho, busca nominal e faturamento mensal por especialidade/convênio para consumo em Templates HTML5/CSS3/JS e API.
+- **RF06 — Relatórios Administrativos e Estatísticas:** Geração de indicadores gerenciais e listagem organizada de todos os pacientes cadastrados, incluindo número total de pacientes, idade média, identificação do paciente mais novo e mais velho, busca nominal e faturamento mensal por especialidade/convênio.
 - **RF07 — Autenticação, Confirmação Dupla de Senha (`2F` de Senha) e Controle de Acesso por Perfil:** Sistema de login com níveis de permissão distintos (`ADMIN`, `MEDICO`, `SECRETARIA` / Recepção e `Paciente`), validação por chave de autorização e **confirmação dupla de senha (`2F` de senha — confirmar/digitar a senha duas vezes)** no cadastro e na redefinição de senha antes de gerar o hash.
 
 ### Requisitos Não Funcionais (RNF)
 
-- **RNF01 — Segurança e Privacidade (LGPD):** Tráfego de dados criptografado em trânsito via protocolo **HTTPS** (TLS/SSL), confirmação dupla de senha (`2F` de senha — senha digitada e confirmada duas vezes) e armazenamento seguro de senhas em repouso utilizando algoritmos de Hash (`PBKDF2_SHA256` com salt aleatório e `hmac.compare_digest`, sem texto puro no banco de dados).
+- **RNF01 — Segurança e Privacidade (LGPD):** Tráfego de dados criptografado em trânsito via protocolo **HTTPS** (TLS/SSL), confirmação dupla de senha (`2F` de senha — senha digitada e confirmada duas vezes) e proteção de credenciais contra vazamento de dados por meio de derivação/hash criptográfico seguro (`PBKDF2_SHA256` com *salt* aleatório único por usuário, fator de custo/iterações elevado e verificação em tempo constante via `hmac.compare_digest`), sem armazenamento de senha em texto puro no banco de dados nem exposição reversível em caso de vazamento da base.
 - **RNF02 — Escalabilidade, Disponibilidade, Integridade e Resiliência:** Backend em Python projetado para suportar alto volume de pacientes (crescimento contínuo/escalável da base sem degradação de desempenho ou lentidão) aliado à persistência relacional com integridade referencial rigorosa (`PK`/`FK`), índices adequados, consultas filtradas/paginadas, tratamento de transações ACID contra falhas de energia e rotinas de sincronização/backup em nuvem para recuperação contra desastres.
-- **RNF03 — Usabilidade e Multiplataforma:** Interface intuitiva para operação rápida no posto de atendimento (Desktop/Web com HTML5, CSS3, JavaScript e Templates alimentados pelo backend Python/API), acesso responsivo para pacientes (Mobile/Web), aplicativo e módulo protótipo CLI em Python em loop até a opção de sair, com tratamento de erros de entrada, para rotinas de cadastro, listagem organizada, busca nominal e estatísticas (Passo 2).
+- **RNF03 — Usabilidade e Multiplataforma:** Interface intuitiva para operação rápida no posto de atendimento (Desktop/Web), acesso responsivo para pacientes (Mobile/Web), aplicativo e módulo protótipo CLI em Python em loop até a opção de sair, com tratamento de erros de entrada, para rotinas de cadastro, listagem organizada, busca nominal e estatísticas (Passo 2).
 
 ---
 
@@ -45,9 +45,9 @@ Com o rápido crescimento da cidade de São Lucas, a **Clínica Vida+** — espe
 ### Módulos da Aplicação Python
 
 - `config/database.py`: gerencia a conexão com o MySQL (`clinica_vida_plus`), definindo parâmetros de conexão, pool/consultas otimizadas para alto volume de pacientes e `connection_timeout` para evitar bloqueios em caso de indisponibilidade do servidor.
-- `services/seguranca_service.py`: valida a **confirmação dupla de senha (`2F` de senha — confirmação da senha duas vezes)**, gera e valida hashes de senha (`PBKDF2_SHA256` com salt aleatório e `hmac.compare_digest`), confere chaves de permissão ativas, não expiradas e compatíveis com o perfil (`CHAVE_PRONTUARIO_MEDICO`, `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` e `CHAVE_BACKUP_NUVEM_CATASTROFE`) e grava auditoria em `log_acesso_restrito`.
-- `services/paciente_service.py`: carrega, cadastra, busca por nome e lista de forma organizada todos os pacientes (atendendo ao fluxo do Passo 2 com listas e dicionários, persistindo no banco `clinica_vida_plus` e expondo para API/Templates, com os campos básicos e expandidos: **CEP**, **complemento** indicando **rua** e **bairro**, além de `latitude`, `longitude` e `id_convenio`), aplicando estratégias escaláveis para lidar com grandes volumes de pacientes sem lentidão e calculando total, idade média, paciente mais novo e mais velho (Passo 2).
-- `services/clinica_service.py`: persiste e executa a avaliação booleana do Passo 3 (Consulta Normal e Emergência com variáveis `A`, `B`, `C` e `D`) a partir dos dados armazenados no banco `clinica_vida_plus` para a API e páginas/templates, gerencia a identificação e alocação nas **05 salas de atendimento** e as especialidades (**Cardiologia**, **Ortopedia**, **Dermatologia**, **Oftalmologia** e **Nutrição**, além de **campo para inclusão de novas especialidades** ao inserir médicos), realiza busca de médicos/especialidades com `LIMIT` e `MAX_EXECUTION_TIME`, formatação de data/hora (`DD/MM/YYYY` e `HH:MM`) e aviso de consulta próxima (até 60 minutos).
+- `services/seguranca_service.py`: valida a **confirmação dupla de senha (`2F` de senha — confirmação da senha duas vezes)**, protege senhas contra vazamento de dados gerando e validando hashes com `PBKDF2_SHA256`, *salt* aleatório único e iterações configuradas (`custo_iteracoes`), compara hashes com `hmac.compare_digest` (sem guardar senha em texto puro ou reversível), confere chaves de permissão ativas, não expiradas e compatíveis com o perfil (`CHAVE_PRONTUARIO_MEDICO`, `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` e `CHAVE_BACKUP_NUVEM_CATASTROFE`) e grava auditoria em `log_acesso_restrito`.
+- `services/paciente_service.py`: carrega, cadastra, busca por nome e lista de forma organizada todos os pacientes (atendendo ao fluxo do Passo 2 com listas e dicionários e aos campos expandidos com **CEP**, **complemento** indicando **rua** e **bairro**, além de `latitude`, `longitude` e `id_convenio`), aplicando estratégias escaláveis para lidar com grandes volumes de pacientes sem lentidão e mantendo o cálculo de total, idade média, paciente mais novo e mais velho (Passo 2).
+- `services/clinica_service.py`: implementa a avaliação booleana do Passo 3 (Consulta Normal e Emergência), gerencia a identificação e alocação nas **05 salas de atendimento** e as especialidades (**Cardiologia**, **Ortopedia**, **Dermatologia**, **Oftalmologia** e **Nutrição**, além de **campo para inclusão de novas especialidades** ao inserir médicos), realiza busca de médicos/especialidades com `LIMIT` e `MAX_EXECUTION_TIME`, formatação de data/hora (`DD/MM/YYYY` e `HH:MM`) e aviso de consulta próxima (até 60 minutos).
 - `services/prontuario_service.py`: exige o perfil `MEDICO` e a chave `CHAVE_PRONTUARIO_MEDICO` (validada via `seguranca_service.py`) para consultar `vw_prontuario_clinico_medico`.
 - `services/financeiro_service.py`: exige o perfil `SECRETARIA` e a chave `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` (validada via `seguranca_service.py`) para consultar `vw_relatorio_entrada_saida_pagamento` (`DINHEIRO`, `CARTAO` e `PIX`).
 - `services/backup_service.py`: exige a chave `CHAVE_BACKUP_NUVEM_CATASTROFE` (validada via `seguranca_service.py`) para registrar snapshots em `registro_backup_nuvem` e ocorrências críticas em `evento_contingencia_catastrofe`.
@@ -67,7 +67,7 @@ No backend em Python, cada operação sensível exige a verificação cumulativa
 - **Linguagem Backend e API:** Python escalável para alto volume de pacientes sem lentidão (API RESTful e módulo CLI em Python).
 - **Protocolo e Segurança em Trânsito:** Protocolo **HTTPS** (TLS/SSL) para criptografia do tráfego entre cliente, interface web/aplicativo e backend.
 - **Plataformas:** Aplicação Desktop/Web, aplicativo da Clínica Vida+ e acesso Mobile/Web para pacientes (sobre **HTTPS**).
-- **Frontend / Interface:** HTML5, CSS3, JavaScript e Templates (servidos com segurança via **HTTPS** e alimentados pelo backend Python/API).
+- **Frontend / Interface:** HTML5, CSS3, JavaScript e Templates (servidos com segurança via **HTTPS**).
 - **Padrão de Projeto:** Arquitetura em Camadas / MVC.
 - **Banco de Dados e Nuvem:** MySQL / XAMPP em desenvolvimento, tráfego web/API protegido pelo protocolo **HTTPS**, sincronização/backup em nuvem e contingência contra falhas.
 - **Comunicação Externa:** E-mail (`smtplib` nativo Python) e link direto WhatsApp (`wa.me`).
@@ -81,34 +81,27 @@ No backend em Python, cada operação sensível exige a verificação cumulativa
 
 | Tabela | Finalidade | Destaques de Estrutura |
 | :--- | :--- | :--- |
-| `usuario` | Credenciais, confirmação dupla (`2F` de senha) e perfis de acesso | `senha_hash`, `algoritmo_hash`, `salt_senha`, `custo_iteracoes`, confirmação dupla de senha (`2F` de senha), `perfil` (`MEDICO`, `SECRETARIA`, `ADMIN`), `ativo` |
-| `historico_senha_usuario` | Auditoria e histórico de senhas criptografadas | Registra alterações de senha (com validação de `2F` de senha) com `senha_hash`, `salt_senha`, `custo_iteracoes` e `motivo_alteracao` |
+| `usuario` | Credenciais, proteção criptográfica contra vazamento, confirmação dupla (`2F` de senha) e perfis de acesso | `senha_hash`, `algoritmo_hash` (`PBKDF2_SHA256`), `salt_senha` (aleatório por usuário), `custo_iteracoes`, confirmação dupla de senha (`2F` de senha), `perfil` (`MEDICO`, `SECRETARIA`, `ADMIN`), `ativo` |
+| `historico_senha_usuario` | Auditoria e histórico de credenciais protegidas | Registra alterações de senha (com validação de `2F` de senha) com `senha_hash`, `salt_senha`, `custo_iteracoes` e `motivo_alteracao` |
 | `chave_permissao` | Catálogo de chaves de autorização | `codigo_chave` único, `escopo_recurso`, `apenas_perfil_permitido`, `ativo` |
 | `usuario_chave_permissao` | Vínculo entre usuário e chave | `token_chave_hash`, `concedida_em`, `expira_em`, `ativa` |
 | `log_acesso_restrito` | Trilha de auditoria de acessos | Registra tentativas permitidas ou negadas com `id_usuario`, `codigo_chave`, `recurso_acessado` e `data_hora_evento` |
 | `convenio` | Convênios e planos de saúde | `nome`, `codigo_ans`, `ativo` |
 | `forma_pagamento` | Meios de pagamento | `DINHEIRO`, `CARTAO`, `PIX`, `CONVENIO` |
-| `paciente` | Cadastro de pacientes (Passo 2 e completo), endereço por CEP/complemento e localização | `nome`, `cpf`, `idade` ou `data_nascimento`, `telefone`, `cep`, `complemento`, `rua`, `bairro`, `latitude`, `longitude`, `id_convenio` (com índices para alto volume sem lentidão) |
+| `paciente` | Cadastro de pacientes, endereço por CEP/complemento e localização | `nome`, `cpf`, `data_nascimento`, `telefone`, `cep`, `complemento`, `rua`, `bairro`, `latitude`, `longitude`, `id_convenio` (com índices para alto volume sem lentidão) |
 | `medico` | Corpo clínico, **05 salas de atendimento** e especialidades | `id_usuario`, `nome`, `especialidade` (incluindo **Cardiologia**, **Ortopedia**, **Dermatologia**, **Oftalmologia**, **Nutrição** e **campo para inclusão de novas especialidades**), `crm`, `sala_atendimento` (entre as **05 salas**), `ativo` |
 | `agenda_medico` | Disponibilidade de horários e sala de atendimento | `id_medico`, `data_agenda`, `hora_inicio`, `hora_fim`, `sala_atendimento` (entre as **05 salas**), `disponivel` |
 | `agendamento` | Marcação de consultas | `data_consulta`, `hora_consulta`, `data_hora_agendamento` (gerada), `status_agendamento`, `valor_previsto` |
-| `controle_acesso_atendimento` | Persistência das condições lógicas do Passo 3 (`A`, `B`, `C`, `D`) e decisão de liberação | `id_paciente`, `id_agendamento` (opcional), `tipo_atendimento` (`CONSULTA_NORMAL` / `EMERGENCIA`), `cond_a_agendamento`, `cond_b_documentos_ok`, `cond_c_medico_disponivel`, `cond_d_pagamentos_em_dia`, `liberado`, `data_hora_avaliacao` |
 | `atendimento` | Registro clínico e evolução | Vinculado a agendamento, paciente e medico (`queixa_principal`, `evolucao_clinica`, `prescricao`, `cid_10`) |
 | `exame` | Exames solicitados/realizados | `codigo_referencia`, `nome_exame`, `preco`, `data_solicitacao`, `status_exame` |
 | `movimentacao_financeira` | Entradas e saídas financeiras | `tipo_movimentacao` (`ENTRADA` / `SAIDA`), `valor`, `data_movimentacao`, `hora_movimentacao`, `numero_comprovante` |
 | `registro_backup_nuvem` | Controle de backups em nuvem | `tipo_gatilho`, `provedor_nuvem`, `bucket_ou_cofre`, `caminho_arquivo_remoto`, `hash_sha256`, `ponto_recuperacao_rpo_min` |
 | `evento_contingencia_catastrofe` | Registro de falhas críticas e recuperação | `tipo_catastrofe`, `severidade`, `data_hora_ocorrencia`, `data_hora_recuperacao`, `modo_operacao_emergencia`, `acoes_executadas` |
 
-### Relacionamentos e Integridade (`PK` / `FK` e Índices)
-
-- **Chaves Primárias e Estrangeiras:** `paciente.id_convenio` referencia `convenio`; `medico.id_usuario` referencia `usuario`; `agenda_medico.id_medico` referencia `medico`; `agendamento` conecta `paciente`, `medico` e `agenda_medico`; `controle_acesso_atendimento` vincula-se a `paciente` e `agendamento`; `atendimento` e `exame` vinculam-se ao atendimento/agendamento, `paciente` e `medico`; `usuario_chave_permissao` e `log_acesso_restrito` ligam-se a `usuario` e `chave_permissao`; `movimentacao_financeira` associa-se à `forma_pagamento` e ao atendimento/agendamento.
-- **Índices para Alto Volume:** índices em colunas de busca e filtro frequente (`paciente.nome`, `paciente.cpf`, `paciente.cep`, `agendamento.data_consulta`, `agendamento.status_agendamento`, `controle_acesso_atendimento.id_paciente`, `movimentacao_financeira.data_movimentacao`) para manter consultas rápidas mesmo com crescimento elevado da base.
-
 ### Views (VIEWs)
 
 - `vw_prontuario_clinico_medico`: consolida dados de atendimento, paciente e medico com data/hora formatada (`%d/%m/%Y %H:%i`), `cid_10`, `queixa_principal`, `evolucao_clinica` e `prescricao`.
 - `vw_relatorio_entrada_saida_pagamento`: agrupa `movimentacao_financeira` e `forma_pagamento` para `DINHEIRO`, `CARTAO` e `PIX`, calculando `total_entradas`, `total_saidas`, `saldo_liquido` e `qtd_lancamentos` por data e forma de pagamento.
-- `vw_estatisticas_pacientes`: consolida no banco `clinica_vida_plus` o total de pacientes cadastrados, a idade média e a identificação dos pacientes mais novo e mais velho para consumo direto pelo backend Python, API e Templates.
 
 ---
 
@@ -120,11 +113,19 @@ No backend em Python, cada operação sensível exige a verificação cumulativa
 | `CHAVE_FINANCEIRO_ENTRADA_SAIDA_SEC` | `SECRETARIA` | Relatório de entradas e saídas por Dinheiro, Cartão e PIX (`vw_relatorio_entrada_saida_pagamento`) |
 | `CHAVE_BACKUP_NUVEM_CATASTROFE` | `ADMIN` | Registro de backups em nuvem e eventos de contingência (`registro_backup_nuvem` / `evento_contingencia_catastrofe`) |
 
+### Proteção Criptográfica das Senhas Contra Vazamento de Dados
+
+Para tornar as senhas muito mais resistentes em caso de vazamento do banco de dados ou de backups:
+
+- **Proibição de texto puro ou criptografia reversível para senhas:** a senha original nunca é salva em texto claro e não depende de cifra reversível comum; em vez disso, passa por derivação criptográfica com `PBKDF2_SHA256` e *salt* aleatório único por usuário.
+- **Salt individual e fator de custo (`custo_iteracoes`):** cada senha recebe um *salt* aleatório próprio (impedindo ataques com tabelas arco-íris / *rainbow tables* ou quebra em massa por hash idêntico) e múltiplas iterações (`custo_iteracoes`) para tornar tentativas de força bruta computacionalmente custosas.
+- **Confirmação dupla (`2F` de senha) e comparação segura:** o sistema exige digitar e confirmar a senha duas vezes antes de gerar o hash, e na autenticação realiza a verificação em tempo constante com `hmac.compare_digest`, registrando tentativas sensíveis em `log_acesso_restrito`.
+
 Toda tentativa de acesso a esses recursos passa pela validação de usuário ativo, confirmação dupla de senha (`2F` de senha — confirmar a senha duas vezes) no fluxo de credenciais, perfil correspondente, chave ativa e não expirada, registrando o resultado em `log_acesso_restrito`.
 
 ### Regras Lógicas do Controle de Acesso (Passo 3)
 
-Variáveis booleanas (`True` / `False`) persistidas em `controle_acesso_atendimento` e avaliadas no backend Python (para recepção, API e Templates) para determinar se o paciente pode ser atendido em Consulta Normal ou Emergência:
+Variáveis booleanas (`True` / `False`) avaliadas na recepção para determinar se o paciente pode ser atendido em Consulta Normal ou Emergência:
 
 - `A`: paciente tem agendamento marcado
 - `B`: paciente está com documentos em dia (RG/CPF válidos)
@@ -191,8 +192,6 @@ plataforma-de-saude/
 ---
 
 ## 10. Detalhamento do Passo 2 e do Passo 3 (Projeto Integrado)
-
-Na arquitetura do sistema, os requisitos dos Passos 2 e 3 são armazenados no banco `clinica_vida_plus` (`paciente`, `vw_estatisticas_pacientes` e `controle_acesso_atendimento`) e processados pelo backend em **Python** para alimentar tanto a **API** quanto as páginas em **HTML5, CSS3, JavaScript e Templates**, além de permanecerem registrados abaixo como referência do projeto:
 
 ### Passo 2 — Cadastro de Pacientes e Estatísticas Básicas
 
