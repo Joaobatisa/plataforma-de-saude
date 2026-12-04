@@ -4,7 +4,7 @@
 
 Sistema integrado de gestão clínica, controle de acesso e atendimento ambulatorial desenvolvido para solucionar os gargalos operacionais da **Clínica Vida+** (modelo de atendimento particular e convênios), atendendo às demandas da diretoria administrativa (**Sra. Helena**), corpo clínico, recepção e pacientes.
 
-Integra o banco relacional **MySQL / XAMPP** (`clinica_vida_plus`) ao backend modular em **Python**, com foco em segurança sobre **HTTPS**, controle de acesso por perfil e chave, confirmação dupla de senha (`2F` de senha), criptografia e hash seguro de senhas contra vazamento de dados, movimentação financeira, geolocalização, localização por CEP com complemento (rua e bairro), escalabilidade para alto volume de pacientes sem lentidão, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
+Integra o banco relacional **MySQL / XAMPP** (`clinica_vida+`) ao backend modular em **Python**, com foco em segurança sobre **HTTPS**, controle de acesso por perfil e chave, confirmação dupla de senha (`2F` de senha), criptografia e hash seguro de senhas contra vazamento de dados, movimentação financeira, geolocalização, localização por CEP com complemento (rua e bairro), escalabilidade para alto volume de pacientes sem lentidão, backup em nuvem, contingência contra catástrofes e regras lógicas dos Passos 2 e 3.
 
 ---
 
