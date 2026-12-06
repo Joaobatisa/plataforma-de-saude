@@ -40,7 +40,7 @@ Com o rápido crescimento da cidade de São Lucas, a **Clínica Vida+** — espe
 
 ---
 
-## 3. Estrutura do Banco de Dados — Clínica Vida+ (`clinica_vida_plus`)
+## 3. Estrutura do Banco de Dados — Clínica Vida+ (`clinica vida+`)
 
 O banco de dados `clinica_vida_plus` obedece às regras dos Passos 2 e 3: armazena os dados de pacientes (`nome`, `idade`, `telefone` e campos expandidos) para cálculo de total, idade média, paciente mais novo e mais velho, busca por nome e listagem organizada, e persiste as variáveis lógicas (`A`, `B`, `C`, `D`) e a liberação de **CONSULTA NORMAL** e **EMERGÊNCIA** para o backend em Python, API e interface web.
 
